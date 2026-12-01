@@ -18,11 +18,11 @@ class MainWindow(QMainWindow):
         
         self.setWindowTitle("Weather app")
         self.setFixedSize(WINDOW_W, WINDOW_H)
-
+        
+        #центральний віджет нашого вікна
         central = QWidget()
         self.setCentralWidget(central)
 
-        #центральний віджет нашого вікна
         root = QHBoxLayout(central)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
@@ -32,6 +32,7 @@ class MainWindow(QMainWindow):
         self.cities_frame.setFixedWidth(LEFT_W)
         root.addWidget(self.cities_frame)
 
+        #створення персикового віджету
         self.right_frame = QFrame()
         self.right_frame.setStyleSheet("background-color: #DF8B77;")
         root.addWidget(self.right_frame)

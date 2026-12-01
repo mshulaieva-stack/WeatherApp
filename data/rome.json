@@ -1,0 +1,46 @@
+{
+    "coord": {
+        "lon": -85.1647,
+        "lat": 34.257
+    },
+    "weather": [
+        {
+            "id": 800,
+            "main": "Clear",
+            "description": "clear sky",
+            "icon": "01d"
+        }
+    ],
+    "base": "stations",
+    "main": {
+        "temp": 14.32,
+        "feels_like": 13.43,
+        "temp_min": 13.31,
+        "temp_max": 15.49,
+        "pressure": 1021,
+        "humidity": 62,
+        "sea_level": 1021,
+        "grnd_level": 995
+    },
+    "visibility": 10000,
+    "wind": {
+        "speed": 1.75,
+        "deg": 108,
+        "gust": 3.28
+    },
+    "clouds": {
+        "all": 0
+    },
+    "dt": 1796164006,
+    "sys": {
+        "type": 2,
+        "id": 2038061,
+        "country": "US",
+        "sunrise": 1796128124,
+        "sunset": 1796164265
+    },
+    "timezone": -18000,
+    "id": 4219762,
+    "name": "Rome",
+    "cod": 200
+}

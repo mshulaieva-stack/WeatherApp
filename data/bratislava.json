@@ -1,0 +1,45 @@
+{
+    "coord": {
+        "lon": 17.1067,
+        "lat": 48.1482
+    },
+    "weather": [
+        {
+            "id": 801,
+            "main": "Clouds",
+            "description": "few clouds",
+            "icon": "02n"
+        }
+    ],
+    "base": "stations",
+    "main": {
+        "temp": -6.2,
+        "feels_like": -12,
+        "temp_min": -6.32,
+        "temp_max": -6.19,
+        "pressure": 1036,
+        "humidity": 88,
+        "sea_level": 1036,
+        "grnd_level": 1014
+    },
+    "visibility": 10000,
+    "wind": {
+        "speed": 4.12,
+        "deg": 100
+    },
+    "clouds": {
+        "all": 20
+    },
+    "dt": 1796164119,
+    "sys": {
+        "type": 1,
+        "id": 7046,
+        "country": "SK",
+        "sunrise": 1796106044,
+        "sunset": 1796137242
+    },
+    "timezone": 3600,
+    "id": 3060972,
+    "name": "Bratislava",
+    "cod": 200
+}
