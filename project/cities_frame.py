@@ -35,20 +35,20 @@ class CitiesFrame(QFrame):
         #перебираємо список з містами та створюємо картки на лівій панелі
         for city_data in CITIES:
             card = CityCard(city = city_data)
+            card.signal_card_clicked.connect(self.click_on_card) #прив'язуємо сигнал натискання на картку до функції
             self.left_main_layout.addWidget(card)
             self.cards.append(card)
         
-        #перша картка у списку буде виділена
-        if self.cards:
-            self.select_card(self.cards[0])
-            
-        self.left_main_layout.addStretch() #притискаємо картки догори
-
-    #функція для виділення картки яку ми вибрали
-    def select_card(self, active_city: CityCard):
+    #функція для виділення картки яку вибрали 
+    def click_on_card(self, active_card):
         for card in self.cards:
-            if card == active_city:
-                card.setStyleSheet("background-color: rgba(255, 255, 255, 0.1);")
+            if card == active_card:
+                card.setStyleSheet("background-color: rgba(0, 0, 0, 0.25);")
+                card.name_label.setText(f"⁠▸⁠ {card.city_name}")
             else:
                 card.setStyleSheet("background-color: transparent;")
 
+        self.left_main_layout.addStretch() #притискаємо картки догори
+
+   
+                
