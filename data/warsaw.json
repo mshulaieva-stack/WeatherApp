@@ -13,12 +13,12 @@
     ],
     "base": "stations",
     "main": {
-        "temp": 0.64,
-        "feels_like": -1.78,
+        "temp": 0.78,
+        "feels_like": -1.62,
         "temp_min": 0.36,
         "temp_max": 2.13,
         "pressure": 1023,
-        "humidity": 91,
+        "humidity": 92,
         "sea_level": 1023,
         "grnd_level": 1011
     },
@@ -33,7 +33,7 @@
     "clouds": {
         "all": 75
     },
-    "dt": 1797359965,
+    "dt": 1797360904,
     "sys": {
         "type": 2,
         "id": 2110878,

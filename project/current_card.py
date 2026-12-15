@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QLabel
+from PyQt6.QtWidgets import QLabel, QHBoxLayout
 from PyQt6.QtCore import Qt
 
 from .base_card import BaseCard
@@ -16,15 +16,21 @@ class CurrentCard(BaseCard):
         self.city_label.setObjectName("cityLabel")
         self.layout.addWidget(self.city_label)
         
-        # self.icon_label = QLabel()
-        # self.icon_label.setAlignment(Qt.AlignmentFlag.AlignLeft)
-        # self.icon_label.setPixmap(load_image("04n.png", 76, 76))
-        # self.layout.addWidget(self.icon_label)
+        self.temp_icon_layout = QHBoxLayout()
+        self.temp_icon_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.temp_icon_layout.setSpacing(8)
+        
+        self.icon_label = QLabel()
+        self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.icon_label.setPixmap(load_image("04n.png", 76, 76))
+        self.temp_icon_layout.addWidget(self.icon_label)
         
         self.temp_label = QLabel(f"{weather["temp"]}°")
         self.temp_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.temp_label.setObjectName("tempLabel")
-        self.layout.addWidget(self.temp_label)
+        self.temp_icon_layout.addWidget(self.temp_label)
+        
+        self.layout.addLayout(self.temp_icon_layout)
         
         self.condition_label = QLabel(weather["description"])
         self.condition_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
