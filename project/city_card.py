@@ -6,46 +6,47 @@ from PyQt6.QtGui import QFont
 
 from .json.request_api import get_weather_data
 
+CARD_WIDTH = 330
+CARD_HEIGHT = 98
+
 class CityCard(QFrame):
-    
+
     #створюємо сигнал - функцію PyQt, який буде працювати при натисканні на картку
     signal_card_clicked = pyqtSignal(object)
-    
+
     def __init__(self, city):
-        super().__init__()
+        QFrame.__init__(self)
         
         self.setObjectName("Card")
-        self.setFixedHeight(86)
-        #смуга внизу картки
-        self.setStyleSheet(" #Card {border-bottom: 1px solid rgba(255, 255, 255, 0.2); background: transparent; }")
-        
+        self.setFixedSize(CARD_WIDTH, CARD_HEIGHT)
+
         weather = get_weather_data(city) 
         
         self.city_name = weather["city"]
         #створюємо та налаштовуємо позначку (назву) міста 
         self.name_label = QLabel(self.city_name)
-        self.name_label.setStyleSheet("font-size: 21px; font-weight: 600; color: white; background: transparent; ")
+        self.name_label.setObjectName("cityName")
 
         # позначка часу на картці
         self.time_label = QLabel(weather["time"])
-        self.time_label.setStyleSheet("font-size: 11px; color: rgba(255, 255, 255, 0.8); background: transparent;  ")
+        self.time_label.setObjectName("cityTime")
         
         # позначка стану погоди (хмарно, сонячно...)
         self.condition_label = QLabel(weather["description"])
+        self.condition_label.setObjectName("cityCondition")
         self.condition_label.setAlignment(Qt.AlignmentFlag.AlignLeft)
-        self.condition_label.setStyleSheet("font-size: 11px; color: rgba(255, 255, 255, 0.8); background: transparent; ")
         
         #позначка температури у місці
         self.temp_label = QLabel(f"{weather["temp"]}°")
         temp_font = QFont("Arial", 40) #налаштування шрифта для температури
         self.temp_label.setFont(temp_font)
+        self.temp_label.setObjectName("cityTemp")
         self.temp_label.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.temp_label.setStyleSheet("font-weight: 300; color: white; background: transparent; ")
         
         #позначка діапазону від максимальнох до мінімальної погоди
-        self.range_label = QLabel(f"Макс.: {weather["t_max"]}°, мін.: { weather["t_min"]}°")
+        self.range_label = QLabel(f"Макс.: {weather['t_max']}°, мін.: {weather['t_min']}°")
+        self.range_label.setObjectName("cityRangeTemp")
         self.range_label.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.range_label.setStyleSheet("font-size: 11px; color: rgba(255, 255, 255, 0.8); background: transparent;  ")
         
         #створюємо сітку для того щоб помістити у такому порядку характеристики картки (назва міста, температура...)
         layout = QGridLayout(self)

@@ -1,0 +1,39 @@
+from PyQt6.QtWidgets import QLabel
+from PyQt6.QtCore import Qt
+
+from .base_card import BaseCard
+from .json.request_api import get_weather_data
+from .json.load_image import load_image
+
+class CurrentCard(BaseCard):
+    def __init__(self, city):
+        BaseCard.__init__(self, title= "➤  Поточна позиція")
+        
+        weather = get_weather_data(city)
+        
+        self.city_label = QLabel(weather["city"])
+        self.city_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.city_label.setObjectName("cityLabel")
+        self.layout.addWidget(self.city_label)
+        
+        # self.icon_label = QLabel()
+        # self.icon_label.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        # self.icon_label.setPixmap(load_image("04n.png", 76, 76))
+        # self.layout.addWidget(self.icon_label)
+        
+        self.temp_label = QLabel(f"{weather["temp"]}°")
+        self.temp_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.temp_label.setObjectName("tempLabel")
+        self.layout.addWidget(self.temp_label)
+        
+        self.condition_label = QLabel(weather["description"])
+        self.condition_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.condition_label.setObjectName("conditionLabel")
+        self.layout.addWidget(self.condition_label)
+
+        self.range_label = QLabel(f"Макс.: {weather['t_max']}°, мін.: {weather['t_min']}°")
+        self.range_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.range_label.setObjectName("rangeLabel")
+        self.layout.addWidget(self.range_label)
+        
+    

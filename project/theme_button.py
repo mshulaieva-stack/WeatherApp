@@ -5,8 +5,8 @@ def create_theme_toggle():
     
     #біла капсула перемикача
     toggle = QFrame()
-    toggle.setFixedSize(65, 28)
-    toggle.setStyleSheet("background-color: white; border-radius: 14px;")
+    toggle.setFixedSize(52, 24)
+    toggle.setObjectName("toggle")
     
     #горизонтальний layout всередині капсули
     layout = QHBoxLayout(toggle)
@@ -15,8 +15,8 @@ def create_theme_toggle():
     
     #темний кружечок з символом місяця
     moon_button = QPushButton("🌙")
-    moon_button.setFixedSize(22, 22)
-    moon_button.setStyleSheet("background-color: #36414E; color: white; border-radius: 11px; font_size: 13px;")
+    moon_button.setFixedSize(18, 18)
+    moon_button.setObjectName("moonButton")
     
     #додаємо на капсулу темну кнопку з місяцем
     layout.addWidget(moon_button)

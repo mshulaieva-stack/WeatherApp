@@ -1,0 +1,120 @@
+#citiesFrame{
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+#Card{
+    border-radius: 8px;
+    border-bottom: 1px solid #425060;
+    background-color: transparent;
+}
+
+#cityName{
+    font-size: 24px;
+    font-weight: 500;
+    font-family: "Roboto";
+    color: #FFFFFF; 
+}
+
+#cityTime{
+    font-size: 12px;
+    font-weight: 500;
+    font-family: "Roboto";
+    color: #FFFFFF; 
+    background: transparent;
+}
+
+#cityCondition{
+    font-size: 12px;
+    font-weight: 500;
+    font-family: "Roboto";
+    color: #FFFFFF; 
+    background: transparent;
+}
+
+#cityTemp{
+    font-weight: 500;
+    font-family: "Roboto";
+    font-size: 44px;
+    color: #FFFFFF; 
+    background: transparent;
+}
+
+#cityRangeTemp{
+    font-size: 12px;
+    font-weight: 500;
+    font-family: "Roboto";
+    color: #FFFFFF; 
+    background: transparent;
+}
+
+#toggle{
+    background-color: #ECECEC;
+    border-radius: 12px;
+}
+
+#moonButton{
+    border-radius: 9px;
+    padding: 2px;
+    background-color: #464649;
+
+}
+
+#centralWidget{
+    background: qlineargradient(x1: 1, y1: 0, x2: 0, y2: 1
+                                stop: 0 #FFDF56,
+                                stop: 1 #87CEFA);
+}
+
+#baseCard{
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+#cityLabel{
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 44px;
+    color: #FFFFFF;
+}
+
+#tempLabel{
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 74px;
+    color: #FFFFFF;
+}
+
+#conditionLabel{
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 24px;
+    color: #FFFFFF;
+}
+
+#rangeLabel{
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+#titleCard{
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+#Day{
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 24px;
+    color: #FFFFFF;
+}
+
+#Date{
+    font-family: "Roboto";
+    font-weight: 500;
+    font-size: 24px;
+    color: #FFFFFF;
+}

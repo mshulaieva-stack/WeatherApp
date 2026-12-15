@@ -2,6 +2,7 @@ import project
 
 def main():
     try:
+        project.app.setStyleSheet(project.load_style())
         window = project.MainWindow()
         window.show()
         project.app.exec()

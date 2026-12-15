@@ -22,7 +22,6 @@ def get_weather_data(city):
     file_name = f"{city.lower()}.json"
     request_api = requests.get(f"{API}?q={city}&appid={API_KEY}&lang={LANG}&units=metric")
     write_json(file_name, request_api.json())
-    
     json_path = os.path.abspath(os.path.join(__file__,"..", "..", "..", "data", file_name))
     
     #читаємо отримані дані з файлу і перетворюємо їх у словник
@@ -35,5 +34,7 @@ def get_weather_data(city):
         "description": data["weather"][0]["description"].capitalize(),
         "temp": round(data["main"]["temp"]),
         "t_max": round(data["main"]["temp_max"]),
-        "t_min": round(data["main"]["temp_min"])
+        "t_min": round(data["main"]["temp_min"]),
+        "icon": data["weather"][0]["icon"],
+        "timezone": data["timezone"]
     }

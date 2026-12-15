@@ -1,3 +1,5 @@
+from os.path import abspath, join
+
 from PyQt6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -6,21 +8,24 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 from .cities_frame import CitiesFrame
+from .current_card import CurrentCard
+from .datetime_card import DateTimeCard
 
-WINDOW_W = 1260
-WINDOW_H = 720
-LEFT_W = 380
+WINDOW_W = 1198
+WINDOW_H = 800
+LEFT_W = 370
 MARGIN = 20
 
 class MainWindow(QMainWindow):
     def __init__(self):
-        super().__init__()
+        QMainWindow.__init__(self)
         
         self.setWindowTitle("Weather app")
         self.setFixedSize(WINDOW_W, WINDOW_H)
         
         #центральний віджет нашого вікна
         central = QWidget()
+        central.setObjectName("centralWidget")
         self.setCentralWidget(central)
 
         root = QHBoxLayout(central)
@@ -34,21 +39,36 @@ class MainWindow(QMainWindow):
 
         #створення персикового віджету
         self.right_frame = QFrame()
-        self.right_frame.setStyleSheet("background-color: #DF8B77;")
         root.addWidget(self.right_frame)
 
-        right_layout = QVBoxLayout(self.right_frame)
-        right_layout.setContentsMargins(MARGIN, MARGIN, MARGIN, MARGIN)
-        right_layout.setSpacing(MARGIN)
+        main_right_layout = QVBoxLayout(self.right_frame)
+        main_right_layout.setContentsMargins(MARGIN, MARGIN, MARGIN, MARGIN)
+        main_right_layout.setSpacing(MARGIN)
 
         #створення трьох блоків у правій частині вікна
         self.top_bar = self.make_frame(36)
-        self.current_block = self.make_frame(272)
-        self.forecast_block = self.make_frame(320)
+        # # self.current_block = self.make_frame(272)
+        # self.forecast_block = self.make_frame(320)
         
-        right_layout.addWidget(self.top_bar)
-        right_layout.addWidget(self.current_block)
-        right_layout.addWidget(self.forecast_block)
+        main_right_layout.insertWidget(0, self.top_bar)
+        
+        cards_layout = QHBoxLayout()
+        cards_layout.setContentsMargins(0, 0, 0, 0)
+        cards_layout.setSpacing(16)
+        
+        if len(self.cities_frame.cards) > 0:
+            first_city = self.cities_frame.cards[0].city_name
+        
+        self.current_card = CurrentCard(first_city)
+        cards_layout.addWidget(self.current_card, stretch= 1)
+        
+        self.datetime_card = DateTimeCard(first_city)
+        cards_layout.addWidget(self.datetime_card, stretch= 1)
+
+        main_right_layout.addLayout(cards_layout)
+        main_right_layout.addStretch()
+        # # right_layout.addWidget(self.current_block)
+        # right_layout.addWidget(self.forecast_block)
 
     #функція, яка створює три однакові блоки з однаковим кольором
     def make_frame(self, height):
@@ -56,3 +76,9 @@ class MainWindow(QMainWindow):
         block.setFixedHeight(height)
         block.setStyleSheet("background-color: #22252A")
         return block
+
+
+def load_style():
+    path = abspath(join(__file__, "..", "..", "styles.qss"))
+    with open(path, encoding= "utf-8") as file:
+        return file.read()
