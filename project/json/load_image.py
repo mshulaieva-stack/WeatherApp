@@ -1,4 +1,4 @@
-from os.path import abspath, join
+from os.path import abspath, join, exists
 
 from PIL import Image
 from PIL.ImageQt import ImageQt
@@ -9,6 +9,11 @@ def search_path(filename: str):
 
 def load_image(filename, width, height):
     path = search_path(filename)
+    
+    #перевірка, якщо картинки у папці немає то пусте місце
+    if not exists(path):
+        return QPixmap()
+    
     image = Image.open(path)
     qt_image = ImageQt(image)
     return QPixmap(QImage(qt_image)).scaled(width, height)

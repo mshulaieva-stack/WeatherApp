@@ -62,6 +62,9 @@ class MainWindow(QMainWindow):
         self.current_card = CurrentCard(first_city)
         cards_layout.addWidget(self.current_card, stretch= 1)
         
+        #привʼязуємо до сигналу виділеної картки оновлення міста 
+        self.cities_frame.city_selected.connect(self.current_card.update_city)
+        
         self.datetime_card = DateTimeCard(first_city)
         cards_layout.addWidget(self.datetime_card, stretch= 1)
 

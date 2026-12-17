@@ -22,7 +22,7 @@ class CurrentCard(BaseCard):
         
         self.icon_label = QLabel()
         self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.icon_label.setPixmap(load_image("04n.png", 76, 76))
+        self.icon_label.setPixmap(load_image(f"{weather["icon"]}.png", 76, 76))
         self.temp_icon_layout.addWidget(self.icon_label)
         
         self.temp_label = QLabel(f"{weather["temp"]}°")
@@ -42,4 +42,12 @@ class CurrentCard(BaseCard):
         self.range_label.setObjectName("rangeLabel")
         self.layout.addWidget(self.range_label)
         
+    def update_city(self, city):
+        weather = get_weather_data(city)
+        
+        self.city_label.setText(weather["city"])
+        self.icon_label.setPixmap(load_image(f"{weather['icon']}.png", 76, 76))
+        self.temp_label.setText(f"{weather['temp']}°")
+        self.condition_label.setText(weather["description"])
+        self.range_label.setText(f"Макс.: {weather['t_max']}°, мін.: {weather['t_min']}°")  
     
