@@ -5,4 +5,5 @@ __pycache__/
 .vscode/
 .env
 project/data/*.json
-
+data/*
+!data/.gitkeep

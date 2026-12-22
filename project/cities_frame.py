@@ -58,7 +58,7 @@ class CitiesFrame(QFrame):
                                         }
                                     """)
                 
-                card.name_label.setText(f"⁠▸⁠ {card.city_name}")
+                card.name_label.setText(f"➤ {card.city_name}")
                 self.city_selected.emit(card.city_name)
             else:
                 card.setStyleSheet("""

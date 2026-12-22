@@ -8,8 +8,10 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 from .cities_frame import CitiesFrame
-from .current_card import CurrentCard
-from .datetime_card import DateTimeCard
+from .particles.current_card import CurrentCard
+from .particles.datetime_card import DateTimeCard
+from.particles.forecast_card import Forecast3hCard
+from.particles.graph_card import Graph
 
 WINDOW_W = 1198
 WINDOW_H = 800
@@ -37,7 +39,7 @@ class MainWindow(QMainWindow):
         self.cities_frame.setFixedWidth(LEFT_W)
         root.addWidget(self.cities_frame)
 
-        #створення персикового віджету
+
         self.right_frame = QFrame()
         root.addWidget(self.right_frame)
 
@@ -47,9 +49,6 @@ class MainWindow(QMainWindow):
 
         #створення трьох блоків у правій частині вікна
         self.top_bar = self.make_frame(36)
-        # # self.current_block = self.make_frame(272)
-        # self.forecast_block = self.make_frame(320)
-        
         main_right_layout.insertWidget(0, self.top_bar)
         
         cards_layout = QHBoxLayout()
@@ -67,11 +66,15 @@ class MainWindow(QMainWindow):
         
         self.datetime_card = DateTimeCard(first_city)
         cards_layout.addWidget(self.datetime_card, stretch= 1)
+        
+        self.forecast_card = Forecast3hCard()
+        main_right_layout.insertWidget(2, self.forecast_card)
+        
+        self.graph_card = Graph()
+        main_right_layout.insertWidget(3, self.graph_card)
 
-        main_right_layout.addLayout(cards_layout)
+        main_right_layout.insertLayout(1, cards_layout)
         main_right_layout.addStretch()
-        # # right_layout.addWidget(self.current_block)
-        # right_layout.addWidget(self.forecast_block)
 
     #функція, яка створює три однакові блоки з однаковим кольором
     def make_frame(self, height):
@@ -79,7 +82,7 @@ class MainWindow(QMainWindow):
         block.setFixedHeight(height)
         block.setStyleSheet("background-color: #22252A")
         return block
-
+    
 
 def load_style():
     path = abspath(join(__file__, "..", "..", "styles.qss"))

@@ -1,8 +1,8 @@
 from PyQt6.QtWidgets import QLabel, QHBoxLayout
 from datetime import datetime, timezone, timedelta
 
-from .base_card import BaseCard
-from .json.request_api import get_weather_data
+from ..base_card import BaseCard
+from ..json.request_api import get_weather_data
 
 DAYS = [
     "Понеділок",
@@ -17,6 +17,7 @@ DAYS = [
 class DateTimeCard(BaseCard):
     def __init__(self, city):
         BaseCard.__init__(self, title="Сьогодні")
+        self.setFixedSize(390, 303)
         
         header_layout = QHBoxLayout()
         header_layout.setContentsMargins(0, 16, 0, 16)

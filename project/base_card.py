@@ -4,7 +4,6 @@ class BaseCard(QFrame):
     def __init__(self, title: str):
         QFrame.__init__(self)
         
-        self.setFixedSize(390, 303)
         self.setObjectName("baseCard")
         
         self.layout = QVBoxLayout(self)

@@ -1,13 +1,14 @@
 from PyQt6.QtWidgets import QLabel, QHBoxLayout
 from PyQt6.QtCore import Qt
 
-from .base_card import BaseCard
-from .json.request_api import get_weather_data
-from .json.load_image import load_image
+from ..base_card import BaseCard
+from ..json.request_api import get_weather_data
+from ..json.load_image import load_image
 
 class CurrentCard(BaseCard):
     def __init__(self, city):
         BaseCard.__init__(self, title= "➤  Поточна позиція")
+        self.setFixedSize(390, 303)
         
         weather = get_weather_data(city)
         

@@ -1,5 +1,7 @@
 from os.path import abspath, join, exists
 
+from PyQt6.QtCore import Qt
+
 from PIL import Image
 from PIL.ImageQt import ImageQt
 from PyQt6.QtGui import QPixmap, QImage
@@ -16,4 +18,7 @@ def load_image(filename, width, height):
     
     image = Image.open(path)
     qt_image = ImageQt(image)
-    return QPixmap(QImage(qt_image)).scaled(width, height)
+    return QPixmap(QImage(qt_image)).scaled(width, 
+                                            height,
+                                            Qt.AspectRatioMode.KeepAspectRatio,
+                                            Qt.TransformationMode.SmoothTransformation) #для згладжування картинки
