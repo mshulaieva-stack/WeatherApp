@@ -67,7 +67,7 @@ class MainWindow(QMainWindow):
         self.datetime_card = DateTimeCard(first_city)
         cards_layout.addWidget(self.datetime_card, stretch= 1)
         
-        self.forecast_card = Forecast3hCard()
+        self.forecast_card = Forecast3hCard(first_city)
         main_right_layout.insertWidget(2, self.forecast_card)
         
         self.graph_card = Graph()

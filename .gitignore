@@ -7,3 +7,6 @@ __pycache__/
 project/data/*.json
 data/*
 !data/.gitkeep
+forecast_data/*
+!forecast_data/.gitkeep
+
